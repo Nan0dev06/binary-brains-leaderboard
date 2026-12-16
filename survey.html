@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Workshop feedback survey</title>
+<meta name="claude:search" content="A one-minute feedback survey for a Binary Brains club workshop, hosted by Byte, a green pixel-art mascot who reacts to every answer. Students tap five-circle scales and yes or no buttons, one question per screen, then send their answers. Dark green retro arcade look. Also called a feedback form, questionnaire or poll.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#031B0E;--panel:#06261A;--line:#134A2E;--deep:#0B3B22;--green:#56B776;--mint:#A6FFC4;--ink:#E4FBEC;--muted:#8FB9A0;--red:#FF8A9B;
+  --pixel:"Press Start 2P",ui-monospace,monospace;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 var(--mono);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,rgba(0,0,0,.16) 0 2px,transparent 2px 4px)}
+
+.app{min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:auto 1fr}
+.stage{position:relative;display:grid;place-items:end center;padding:calc(env(safe-area-inset-top,0px) + 44px) 16px 0;background:var(--panel);border-bottom:4px solid var(--line);overflow:hidden}
+.stage::before{content:"";position:absolute;left:0;right:0;bottom:0;height:30px;background:repeating-linear-gradient(90deg,#0B3B22 0 16px,#082F1B 16px 32px);border-top:4px solid var(--line)}
+.stage .brand{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);left:max(5vw,16px);right:max(5vw,16px);display:flex;justify-content:space-between;gap:12px;font:10px/1.4 var(--pixel);color:var(--muted)}
+.stage .brand b{color:var(--mint);font-weight:400}
+byte-mascot{position:relative;width:min(64vw,300px,36vh);margin-bottom:6px;filter:drop-shadow(0 0 22px rgba(86,183,118,.3))}
+
+.card{width:100%;max-width:600px;margin:0 auto;padding:22px max(5vw,16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 32px) max(5vw,16px,env(safe-area-inset-left,0px))}
+.preview{margin:0 0 16px;padding:8px 12px;font-size:13px;color:var(--bg);background:var(--mint)}
+.top{display:flex;align-items:center;gap:12px;min-height:44px;margin-bottom:18px}
+.bar{flex:1;height:12px;background:var(--deep);box-shadow:inset 0 0 0 2px var(--line)}
+.bar i{display:block;height:100%;width:0;background:var(--green);transition:width .35s ease}
+.count{font:10px/1 var(--pixel);color:var(--muted);white-space:nowrap}
+
+h1{font:400 clamp(20px,6vw,30px)/1.3 var(--pixel);color:var(--green);margin:0 0 14px;text-shadow:3px 3px 0 #0B3B22}
+.talk{font-size:18px;margin:0 0 6px}
+.meta{color:var(--muted);margin:0 0 22px;font-size:15px}
+.meta b{color:var(--ink)}
+
+fieldset{border:0;margin:0;padding:0}
+legend,.q{display:block;padding:0;margin:0 0 22px;font:700 clamp(19px,5vw,23px)/1.35 var(--mono);color:var(--ink)}
+legend:focus,.q:focus,h1:focus{outline:none}
+
+button,.btn{font:400 12px/1.3 var(--pixel);color:var(--ink);background:var(--deep);border:0;min-height:48px;padding:14px 18px;cursor:pointer;
+  box-shadow:inset 0 0 0 2px var(--line),0 4px 0 #021209;-webkit-tap-highlight-color:transparent}
+button:active{transform:translateY(3px);box-shadow:inset 0 0 0 2px var(--line),0 1px 0 #021209}
+button:focus-visible,.btn:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+button:disabled{opacity:.45;cursor:default;transform:none}
+.go{width:100%;background:var(--green);color:var(--bg);box-shadow:inset 0 0 0 2px var(--mint),0 4px 0 #021209;font-size:13px;margin-top:22px}
+#back{min-height:44px;padding:10px 12px;font-size:10px}
+.link{background:none;box-shadow:none;color:var(--mint);text-decoration:underline;font:15px var(--mono);padding:10px 0}
+
+input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.scale{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.dot{position:relative;display:grid;place-items:center;width:48px;height:48px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.dot span{display:block;width:var(--s);height:var(--s);border-radius:50%;box-shadow:inset 0 0 0 3px var(--mint);transition:transform .15s,background .15s}
+.dot:hover span{background:var(--deep)}
+.dot input:checked+span{background:var(--green);box-shadow:inset 0 0 0 3px var(--mint),0 0 0 4px rgba(166,255,196,.22);transform:scale(1.08)}
+.dot input:focus-visible+span{outline:3px solid var(--mint);outline-offset:4px}
+.big .dot{width:56px;height:60px}
+.ends{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:13px;color:var(--muted)}
+.ends span:last-child{text-align:right}
+.pick{display:block;min-height:1.6em;margin-top:14px;text-align:center;font:400 11px/1.6 var(--pixel);color:var(--mint)}
+
+.key{margin:-8px 0 14px;color:var(--mint)}
+.row{padding:12px 0 14px;border-top:2px solid var(--line)}
+.row p{margin:0 0 8px;font-size:16px}
+.row small{color:var(--muted);font-size:14px}
+.row .dot{width:44px;height:44px}
+
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.yn label{position:relative;display:block;cursor:pointer}
+.yn span{display:grid;place-items:center;min-height:76px;font:400 16px/1 var(--pixel);background:var(--deep);box-shadow:inset 0 0 0 3px var(--line),0 5px 0 #021209;transition:background .15s}
+.yn input:checked+span{background:var(--green);color:var(--bg);box-shadow:inset 0 0 0 3px var(--mint),0 5px 0 #021209}
+.yn input:focus-visible+span{outline:3px solid var(--mint);outline-offset:3px}
+
+.follow{margin-top:26px}
+.follow p{margin:0 0 12px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;font-size:15px;box-shadow:inset 0 0 0 2px var(--line)}
+.chip input:checked+span{background:var(--mint);color:var(--bg);box-shadow:inset 0 0 0 2px var(--mint)}
+.chip input:focus-visible+span{outline:3px solid var(--mint);outline-offset:3px}
+
+textarea{width:100%;font:16px/1.5 var(--mono);color:var(--ink);background:var(--panel);border:0;box-shadow:inset 0 0 0 2px var(--line);padding:12px 14px;resize:vertical}
+textarea:focus{outline:3px solid var(--mint);outline-offset:2px}
+.hint{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.err{margin:14px 0 0;color:var(--red)}
+
+.done p{margin:0 0 12px}
+.done a{color:var(--mint)}
+
+@media (min-width:880px){
+  .app{grid-template-rows:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .stage{border-bottom:0;border-right:4px solid var(--line);place-items:end center;min-height:100vh;min-height:100dvh}
+  .stage::before{height:64px}
+  byte-mascot{width:min(36vw,440px);margin-bottom:36px}
+  .card{align-self:center;padding-block:48px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <section class="stage" aria-label="Byte, the Binary Brains mascot">
+    <div class="brand"><span><b>B1NARY BRA1NS</b></span><span>USAL</span></div>
+    <byte-mascot id="byte" state="idle"></byte-mascot>
+  </section>
+
+  <section class="card">
+    <p class="preview" id="preview" hidden>Preview: answers are not saved yet.</p>
+    <div class="top" id="top" hidden>
+      <button type="button" id="back">&lt; Back</button>
+      <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+      <span class="count" id="count"></span>
+    </div>
+
+    <div id="intro">
+      <h1 tabindex="-1">Hi, I'm Byte!</h1>
+      <p class="talk">How was <b>"How to Think Like a Computer"</b>? Tell us in 7 quick questions. It takes about a minute.</p>
+      <p class="meta">Workshop by <b>Mr. Hasan Nahleh</b>, founder of YouBee AI · 16 December 2026<br>No names, no sign-in.</p>
+      <button type="button" class="go" id="start">Start</button>
+    </div>
+
+    <form id="form" novalidate>
+      <div id="steps"></div>
+    </form>
+
+    <div class="done" id="done" hidden>
+      <h1 tabindex="-1">Thank you!</h1>
+      <p id="doneText">Your answers are in.</p>
+      <p>See you at the next workshop. Follow <a href="https://www.instagram.com/binary_brains/">@binary_brains</a> to hear about it first.</p>
+      <button type="button" class="link" id="again" hidden>Someone else on this phone? Answer again</button>
+    </div>
+  </section>
+</div>
+
+<script src="byte/byte-mascot.js"></script>
+<script>
+{
+  // Where answers go: a Google Form's "formResponse" address and each question's entry id.
+  // While url is empty the page runs as a preview and saves nothing.
+  const FORM = {
+    url: '',
+    ids: { overall: '', understood: '', sorting: '', complexity: '', bugs: '', divide: '', hard: '', hardParts: '', goodJob: '', bestClub: '', comment: '' },
+  };
+  const LIVE = Boolean(FORM.url);
+  const KEY = 'bb-survey-think-like-a-computer';
+
+  const LIKE = ['Not at all', 'A little', 'It was okay', 'Liked it', 'Loved it'];
+  const GET = ['Totally lost', 'Barely', 'Partly', 'Mostly', 'Got it all'];
+  const TOPICS = [
+    { id: 'sorting', name: 'Sorting', sub: 'bubble sort, quick sort' },
+    { id: 'complexity', name: 'Time complexity', sub: 'Big O' },
+    { id: 'bugs', name: 'Finding bugs', sub: 'debugging' },
+    { id: 'divide', name: 'Divide and conquer', sub: '' },
+  ];
+  const STEPS = [
+    { id: 'overall', type: 'scale', q: 'Overall, how much did you like the workshop?', labels: LIKE },
+    { id: 'understood', type: 'scale', q: 'How much of the workshop did you understand?', labels: GET },
+    { id: 'topics', type: 'grid', q: 'How well did you get each topic?' },
+    { id: 'hard', type: 'yn', q: 'Did you find anything hard to understand?', follow: [...TOPICS.map(t => t.name), 'Something else'] },
+    { id: 'goodJob', type: 'yn', q: 'Did Binary Brains do a good job bringing this workshop to USAL?' },
+    { id: 'bestClub', type: 'yn', q: 'Is Binary Brains the best club?' },
+    { id: 'comment', type: 'text', q: 'Anything else you want to tell us?' },
+  ];
+  // Byte's reaction and speech bubble for each answer.
+  const SCALE_FX = {
+    overall:    [null, ['sad', 'OH NO'], ['sad', 'AW'], ['think', 'OK!'], ['cheer', 'NICE!'], ['celebrate', 'YAY!']],
+    understood: [null, ['sad', 'OH NO'], ['sad', 'AW'], ['think', 'HMM'], ['cheer', 'NICE!'], ['hype', 'BIG BRAIN']],
+  };
+  const YN_FX = {
+    hard:     { Yes: ['think', 'NOTED'], No: ['hype', 'BIG BRAIN'] },
+    goodJob:  { Yes: ['cheer', 'THANKS!'], No: ['sad', 'WE WILL DO BETTER'] },
+    bestClub: { Yes: ['love', 'LOVE YOU'], No: ['sad', 'OUCH'] },
+  };
+
+  const $ = id => document.getElementById(id);
+  const byte = $('byte');
+  const form = $('form');
+  const steps = $('steps');
+  // Byte queues reactions, so quick answers would pile up and play late. Keep at most one waiting:
+  // the speech bubble answers right away, and only the newest reaction plays after the current one.
+  let playing = false, wanted = null;
+  function react(fx) {
+    if (!fx || !byte.react) return;
+    if (!playing) return play(fx, true);
+    wanted = fx;
+    byte.say(fx[1], 1800);
+  }
+  function play([name, text], withSay) {
+    playing = true;
+    byte.react(name, withSay && text ? { say: text } : {}).finally(() => {
+      playing = false;
+      if (wanted) { const fx = wanted; wanted = null; play(fx, false); }
+    });
+  }
+  const store = { get() { try { return localStorage.getItem(KEY); } catch { return null; } }, set(v) { try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch {} } };
+
+  const scale = (name, labels, cls = '') =>
+    `<div class="scale ${cls}" role="radiogroup">${labels.map((l, k) =>
+      `<label class="dot" style="--s:${cls ? 36 + k * 4 : 30}px"><input type="radio" name="${name}" id="${name}-${k + 1}" value="${k + 1}" aria-label="${l}"><span></span></label>`).join('')}</div>`;
+
+  steps.innerHTML = STEPS.map((s, n) => {
+    const head = `<legend class="q" tabindex="-1">${s.q}</legend>`;
+    let body = '';
+    if (s.type === 'scale') {
+      body = scale(s.id, s.labels, 'big') + `<div class="ends"><span>${s.labels[0]}</span><span>${s.labels[4]}</span></div><span class="pick" id="pick-${s.id}"></span>`;
+    } else if (s.type === 'grid') {
+      body = `<div class="ends key"><span>&lt; ${GET[0]}</span><span>${GET[4]} &gt;</span></div>`
+        + TOPICS.map(t => `<div class="row" role="group" aria-label="${t.name}"><p><b>${t.name}</b>${t.sub ? ` <small>· ${t.sub}</small>` : ''}</p>${scale(t.id, GET)}</div>`).join('')
+        + `<button type="button" class="go" id="topicsNext" disabled>Next</button>`;
+    } else if (s.type === 'yn') {
+      body = `<div class="yn">${['Yes', 'No'].map(v => `<label><input type="radio" name="${s.id}" id="${s.id}-${v}" value="${v}"><span>${v}</span></label>`).join('')}</div>`;
+      if (s.follow) body += `<div class="follow" id="follow" hidden><p>Which parts? Pick any that apply.</p><div class="chips">${s.follow.map((o, k) =>
+        `<label class="chip"><input type="checkbox" name="hardParts" id="hardParts-${k}" value="${o}"><span>${o}</span></label>`).join('')}</div><button type="button" class="go" id="followNext">Next</button></div>`;
+    } else {
+      body = `<textarea id="comment" name="comment" rows="4" maxlength="1000" aria-label="${s.q}"></textarea><p class="hint">Optional. Anything goes: what you liked, what was confusing, what workshop you want next.</p>`
+        + `<button type="submit" class="go" id="send">Send my answers</button><p class="err" id="err" hidden>That didn't go through. Check your connection and tap Send again.</p>`;
+    }
+    return `<fieldset class="step" id="step-${n}" hidden>${head}${body}</fieldset>`;
+  }).join('');
+
+  const answers = {};
+  let at = -1, timer = 0;
+
+  function show(n) {
+    clearTimeout(timer);
+    at = n;
+    $('intro').hidden = n !== -1;
+    $('done').hidden = n !== 'done';
+    $('top').hidden = n === -1 || n === 'done';
+    STEPS.forEach((_, k) => { $('step-' + k).hidden = k !== n; });
+    if (typeof n === 'number' && n >= 0) {
+      $('fill').style.width = ((n + 1) / STEPS.length * 100) + '%';
+      $('count').textContent = `${n + 1} of ${STEPS.length}`;
+      $('step-' + n).querySelector('.q').focus({ preventScroll: true });
+    } else {
+      document.querySelector(n === -1 ? '#intro h1' : '#done h1').focus({ preventScroll: true });
+    }
+    window.scrollTo({ top: 0 });
+  }
+  const next = (delay = 0) => { clearTimeout(timer); timer = setTimeout(() => show(at + 1), delay); };
+
+  $('start').addEventListener('click', () => { show(0); byte.react && byte.react('wave', { say: "LET'S GO" }); });
+  $('back').addEventListener('click', () => show(at - 1));
+  $('followNext').addEventListener('click', () => next());
+  $('topicsNext').addEventListener('click', () => next());
+
+  form.addEventListener('change', e => {
+    const t = e.target, s = STEPS[at];
+    if (t.type === 'checkbox') {
+      answers.hardParts = [...form.querySelectorAll('input[name=hardParts]:checked')].map(c => c.value);
+      return;
+    }
+    if (t.type !== 'radio' || !s) return;
+    answers[t.name] = t.value;
+    if (s.type === 'scale') {
+      $('pick-' + s.id).textContent = s.labels[t.value - 1];
+      react(SCALE_FX[s.id][t.value]);
+      next(800);
+    } else if (s.type === 'grid') {
+      byte.lookAt && byte.lookAt(t.closest('.row'), 1200);
+      const all = TOPICS.every(x => answers[x.id]);
+      if (all && $('topicsNext').disabled) react(['cheer', 'GOT IT']);
+      $('topicsNext').disabled = !all;
+    } else if (s.type === 'yn') {
+      react(YN_FX[s.id][t.value]);
+      if (s.follow && t.value === 'Yes') {
+        clearTimeout(timer);
+        $('follow').hidden = false;
+      } else {
+        if (s.follow) {
+          $('follow').hidden = true;
+          form.querySelectorAll('input[name=hardParts]').forEach(c => { c.checked = false; });
+          answers.hardParts = [];
+        }
+        next(800);
+      }
+    }
+  });
+
+  const comment = () => $('comment');
+  comment().addEventListener('focus', () => { byte.state = 'laptop'; });
+  comment().addEventListener('blur', () => { byte.state = 'idle'; });
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    answers.comment = comment().value.trim();
+    const send = $('send');
+    send.disabled = true;
+    send.textContent = 'Sending...';
+    $('err').hidden = true;
+    try {
+      if (LIVE) {
+        const body = new URLSearchParams();
+        for (const [key, id] of Object.entries(FORM.ids)) {
+          const v = answers[key];
+          if (id && v != null && v !== '') [].concat(v).forEach(x => body.append(id, x));
+        }
+        await fetch(FORM.url, { method: 'POST', mode: 'no-cors', body });
+      }
+      store.set('sent');
+      finish(false);
+    } catch {
+      $('err').hidden = false;
+      byte.react && byte.react('dizzy');
+    } finally {
+      send.disabled = false;
+      send.textContent = 'Send my answers';
+    }
+  });
+
+  function finish(already) {
+    byte.state = 'idle';
+    $('doneText').textContent = already
+      ? 'You already sent your answers from this phone. Thanks!'
+      : LIVE ? 'Your answers are in.' : 'This was a preview, so nothing was saved.';
+    $('again').hidden = !already;
+    show('done');
+    react(['celebrate', 'THANK YOU!']);
+    if (!wanted) wanted = ['dance', ''];
+  }
+
+  $('again').addEventListener('click', () => {
+    store.set(null);
+    form.reset();
+    for (const k in answers) delete answers[k];
+    $('topicsNext').disabled = true;
+    $('follow').hidden = true;
+    STEPS.forEach(s => { const p = $('pick-' + s.id); if (p) p.textContent = ''; });
+    show(-1);
+  });
+
+  $('preview').hidden = LIVE;
+  if (store.get() === 'sent') finish(true);
+  else { show(-1); setTimeout(() => byte.react && byte.react('wave', { say: 'HI!' }), 500); }
+}
+</script>
+</body>
+</html>
