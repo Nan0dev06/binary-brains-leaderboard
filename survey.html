@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Workshop feedback survey</title>
-<meta name="claude:search" content="A one-minute feedback survey for a Binary Brains club workshop, hosted by Byte, a green pixel-art mascot who reacts to every answer. Students tap five-circle scales and yes or no buttons, one question per screen, then send their answers. Dark green retro arcade look. Also called a feedback form, questionnaire or poll.">
+<meta name="claude:search" content="A one-minute feedback survey for a Binary Brains club workshop, hosted by Byte, a green pixel-art mascot who reacts to every answer with arcade sounds. Students rate each question on five circles from very bad to very good, one question per screen, then add suggestions and send. Dark green retro arcade look. Also called a feedback form, questionnaire or poll.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#031B0E;--panel:#06261A;--line:#134A2E;--deep:#0B3B22;--green:#56B776;--mint:#A6FFC4;--ink:#E4FBEC;--muted:#8FB9A0;--red:#FF8A9B;
+:root{color-scheme:dark;--bg:#031B0E;--panel:#06261A;--line:#134A2E;--deep:#0B3B22;--green:#56B776;--hover:#6CCB8C;--white:#FFFFFF;--mint:#A6FFC4;--ink:#E4FBEC;--muted:#8FB9A0;--red:#FF8A9B;
   --pixel:"Press Start 2P",ui-monospace,monospace;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -21,7 +21,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;background:rep
 .app{min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:auto 1fr}
 .stage{position:relative;display:grid;place-items:end center;padding:calc(env(safe-area-inset-top,0px) + 44px) 16px 0;background:var(--panel);border-bottom:4px solid var(--line);overflow:hidden}
 .stage::before{content:"";position:absolute;left:0;right:0;bottom:0;height:30px;background:repeating-linear-gradient(90deg,#0B3B22 0 16px,#082F1B 16px 32px);border-top:4px solid var(--line)}
-.stage .brand{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);left:max(5vw,16px);right:max(5vw,16px);display:flex;justify-content:space-between;gap:12px;font:10px/1.4 var(--pixel);color:var(--muted)}
+.stage .brand{position:absolute;z-index:1;top:calc(env(safe-area-inset-top,0px) + 10px);left:max(5vw,16px);right:max(5vw,16px);display:flex;justify-content:space-between;align-items:center;gap:12px;font:10px/1.4 var(--pixel);color:var(--muted)}
 .stage .brand b{color:var(--mint);font-weight:400}
 byte-mascot{position:relative;width:min(64vw,300px,36vh);margin-bottom:6px;filter:drop-shadow(0 0 22px rgba(86,183,118,.3))}
 
@@ -41,45 +41,42 @@ fieldset{border:0;margin:0;padding:0}
 legend,.q{display:block;padding:0;margin:0 0 22px;font:700 clamp(19px,5vw,23px)/1.35 var(--mono);color:var(--ink)}
 legend:focus,.q:focus,h1:focus{outline:none}
 
-button,.btn{font:400 12px/1.3 var(--pixel);color:var(--ink);background:var(--deep);border:0;min-height:48px;padding:14px 18px;cursor:pointer;
-  box-shadow:inset 0 0 0 2px var(--line),0 4px 0 #021209;-webkit-tap-highlight-color:transparent}
-button:active{transform:translateY(3px);box-shadow:inset 0 0 0 2px var(--line),0 1px 0 #021209}
+/* Buttons: green filled, white while pressed. Answer choices stay white once picked. */
+button,.btn{font:400 12px/1.3 var(--pixel);color:var(--bg);background:var(--green);border:0;min-height:48px;padding:14px 18px;cursor:pointer;
+  box-shadow:inset 0 0 0 2px var(--mint),0 4px 0 #021209;-webkit-tap-highlight-color:transparent;transition:background .12s}
+button:hover{background:var(--hover)}
+button:active{background:var(--white);transform:translateY(3px);box-shadow:inset 0 0 0 2px var(--white),0 1px 0 #021209}
 button:focus-visible,.btn:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
-button:disabled{opacity:.45;cursor:default;transform:none}
-.go{width:100%;background:var(--green);color:var(--bg);box-shadow:inset 0 0 0 2px var(--mint),0 4px 0 #021209;font-size:13px;margin-top:22px}
+button:disabled{opacity:.4;cursor:default;transform:none;background:var(--green)}
+.go{width:100%;font-size:13px;margin-top:22px}
 #back{min-height:44px;padding:10px 12px;font-size:10px}
+.snd{display:grid;place-items:center;width:44px;min-height:40px;padding:0}
+.snd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .link{background:none;box-shadow:none;color:var(--mint);text-decoration:underline;font:15px var(--mono);padding:10px 0}
 
 input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
-.scale{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.dot{position:relative;display:grid;place-items:center;width:48px;height:48px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.dot span{display:block;width:var(--s);height:var(--s);border-radius:50%;box-shadow:inset 0 0 0 3px var(--mint);transition:transform .15s,background .15s}
-.dot:hover span{background:var(--deep)}
-.dot input:checked+span{background:var(--green);box-shadow:inset 0 0 0 3px var(--mint),0 0 0 4px rgba(166,255,196,.22);transform:scale(1.08)}
-.dot input:focus-visible+span{outline:3px solid var(--mint);outline-offset:4px}
-.big .dot{width:56px;height:60px}
-.ends{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:13px;color:var(--muted)}
-.ends span:last-child{text-align:right}
-.pick{display:block;min-height:1.6em;margin-top:14px;text-align:center;font:400 11px/1.6 var(--pixel);color:var(--mint)}
+/* Five circles, each with its label underneath. The whole column is the tap target. */
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;align-items:start}
+.dot{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:2px 0 4px;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent}
+.dot .box{display:grid;place-items:center;height:var(--box,58px)}
+.dot .c{display:block;width:var(--s);height:var(--s);border-radius:50%;background:var(--green);box-shadow:inset 0 0 0 3px var(--mint),0 3px 0 #021209;transition:transform .15s,background .15s}
+.dot small{font-size:12px;line-height:1.25;color:var(--muted);overflow-wrap:anywhere}
+.dot:hover .c{background:var(--hover)}
+.dot:active .c,.dot input:checked+.box .c{background:var(--white);box-shadow:inset 0 0 0 3px var(--white),0 0 0 5px rgba(255,255,255,.22);transform:scale(1.1)}
+.dot input:checked~small{color:var(--white);font-weight:700}
+.dot input:focus-visible+.box .c{outline:3px solid var(--mint);outline-offset:4px}
 
-.key{margin:-8px 0 14px;color:var(--mint)}
-.row{padding:12px 0 14px;border-top:2px solid var(--line)}
-.row p{margin:0 0 8px;font-size:16px}
-.row small{color:var(--muted);font-size:14px}
-.row .dot{width:44px;height:44px}
-
-.yn{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.yn label{position:relative;display:block;cursor:pointer}
-.yn span{display:grid;place-items:center;min-height:76px;font:400 16px/1 var(--pixel);background:var(--deep);box-shadow:inset 0 0 0 3px var(--line),0 5px 0 #021209;transition:background .15s}
-.yn input:checked+span{background:var(--green);color:var(--bg);box-shadow:inset 0 0 0 3px var(--mint),0 5px 0 #021209}
-.yn input:focus-visible+span{outline:3px solid var(--mint);outline-offset:3px}
+.row{padding:12px 0 8px;border-top:2px solid var(--line)}
+.row p{margin:0 0 4px;font-size:16px;font-weight:700}
+.row .scale{--box:46px}
 
 .follow{margin-top:26px}
 .follow p{margin:0 0 12px;color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chip{position:relative;cursor:pointer}
-.chip span{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;font-size:15px;box-shadow:inset 0 0 0 2px var(--line)}
-.chip input:checked+span{background:var(--mint);color:var(--bg);box-shadow:inset 0 0 0 2px var(--mint)}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;font-size:15px;color:var(--bg);background:var(--green);box-shadow:inset 0 0 0 2px var(--mint),0 3px 0 #021209}
+.chip:hover span{background:var(--hover)}
+.chip:active span,.chip input:checked+span{background:var(--white);box-shadow:inset 0 0 0 2px var(--white),0 3px 0 #021209}
 .chip input:focus-visible+span{outline:3px solid var(--mint);outline-offset:3px}
 
 textarea{width:100%;font:16px/1.5 var(--mono);color:var(--ink);background:var(--panel);border:0;box-shadow:inset 0 0 0 2px var(--line);padding:12px 14px;resize:vertical}
@@ -103,7 +100,8 @@ textarea:focus{outline:3px solid var(--mint);outline-offset:2px}
 <body>
 <div class="app">
   <section class="stage" aria-label="Byte, the Binary Brains mascot">
-    <div class="brand"><span><b>B1NARY BRA1NS</b></span><span>USAL</span></div>
+    <div class="brand"><span><b>B1NARY BRA1NS</b></span>
+      <button type="button" class="snd" id="sound" aria-pressed="false" aria-label="Mute sound"></button></div>
     <byte-mascot id="byte" state="idle"></byte-mascot>
   </section>
 
@@ -117,7 +115,7 @@ textarea:focus{outline:3px solid var(--mint);outline-offset:2px}
 
     <div id="intro">
       <h1 tabindex="-1">Hi, I'm Byte!</h1>
-      <p class="talk">How was <b>"How to Think Like a Computer"</b>? Tell us in 7 quick questions. It takes about a minute.</p>
+      <p class="talk">How was <b>"How to Think Like a Computer"</b>? Tell us in <span id="qn">8</span> quick questions. It takes about a minute.</p>
       <p class="meta">Workshop by <b>Mr. Hasan Nahleh</b>, founder of YouBee AI · 16 December 2026<br>No names, no sign-in.</p>
       <button type="button" class="go" id="start">Start</button>
     </div>
@@ -136,6 +134,7 @@ textarea:focus{outline:3px solid var(--mint);outline-offset:2px}
 </div>
 
 <script src="byte/byte-mascot.js"></script>
+<script src="js/sound.js"></script>
 <script>
 {
   // Where answers go: the Google Apps Script web app (apps-script/Code.gs) that adds a row
@@ -144,38 +143,61 @@ textarea:focus{outline:3px solid var(--mint);outline-offset:2px}
   const LIVE = Boolean(ENDPOINT);
   const KEY = 'bb-survey-think-like-a-computer';
 
-  const LIKE = ['Not at all', 'A little', 'It was okay', 'Liked it', 'Loved it'];
-  const GET = ['Totally lost', 'Barely', 'Partly', 'Mostly', 'Got it all'];
+  // Every question is five circles with the same labels, worst on the left, best on the right.
+  const LABELS = ['Very bad', 'Bad', 'Neutral', 'Good', 'Very good'];
   const TOPICS = [
-    { id: 'sorting', name: 'Sorting', sub: 'bubble sort, quick sort' },
-    { id: 'complexity', name: 'Time complexity', sub: 'Big O' },
-    { id: 'bugs', name: 'Finding bugs', sub: 'debugging' },
-    { id: 'divide', name: 'Divide and conquer', sub: '' },
+    { id: 'sorting', name: 'Sorts' },
+    { id: 'complexity', name: 'Time complexity' },
+    { id: 'bugs', name: 'Finding bugs' },
+    { id: 'divide', name: 'Divide and conquer' },
   ];
+  // Byte's reaction, speech bubble and sound (from js/sound.js) for answers 1 to 5.
+  // A question can swap any of them through its own fx.
+  const FX = [null, ['sad', 'OH NO', 'minus'], ['sad', 'AW', 'minus'], ['think', 'OK', 'click'], ['cheer', 'NICE!', 'point'], ['celebrate', 'YAY!', 'milestone']];
   const STEPS = [
-    { id: 'overall', type: 'scale', q: 'Overall, how much did you like the workshop?', labels: LIKE },
-    { id: 'understood', type: 'scale', q: 'How much of the workshop did you understand?', labels: GET },
-    { id: 'topics', type: 'grid', q: 'How well did you get each topic?' },
-    { id: 'hard', type: 'yn', q: 'Did you find anything hard to understand?', follow: [...TOPICS.map(t => t.name), 'Something else'] },
-    { id: 'goodJob', type: 'yn', q: 'Did Binary Brains do a good job bringing this workshop to USAL?' },
-    { id: 'bestClub', type: 'yn', q: 'Is Binary Brains the best club?' },
-    { id: 'comment', type: 'text', q: 'Anything else you want to tell us?' },
+    { id: 'overall', type: 'scale', q: 'Overall, how was the workshop?' },
+    { id: 'understood', type: 'scale', q: 'How well did you understand the workshop?',
+      fx: { 5: ['hype', 'BIG BRAIN', 'milestone'] } },
+    { id: 'topics', type: 'grid', q: 'How much did you understand each topic?' },
+    // Answers 1 to 3 open the "which parts were hard" chips before moving on.
+    { id: 'easy', type: 'scale', q: 'How easy was it to follow along?', follow: [...TOPICS.map(t => t.name), 'Something else'],
+      fx: { 1: ['dizzy', 'TOO HARD?', 'minus'], 2: ['think', 'HMM', 'minus'], 5: ['hype', 'EASY!', 'milestone'] } },
+    { id: 'goodJob', type: 'scale', q: 'How good a job did Binary Brains do bringing this workshop to USAL?',
+      fx: { 1: ['sad', 'WE WILL DO BETTER', 'minus'], 3: ['think', 'NOTED', 'click'], 4: ['cheer', 'THANKS!', 'point'], 5: ['celebrate', 'THANK YOU!', 'milestone'] } },
+    { id: 'bestClub', type: 'scale', q: 'Be honest: how good is Binary Brains as a club?',
+      fx: { 1: ['sad', 'OUCH', 'minus'], 3: ['think', 'HMM', 'click'], 4: ['love', 'LOVE YOU', 'point'], 5: ['love', 'BEST CLUB!', 'lead'] } },
+    { id: 'comment', type: 'text', q: 'Anything else about the workshop?', hint: 'Optional. What you liked, what was confusing, what you want to learn next.' },
+    { id: 'suggestion', type: 'text', q: 'What would you suggest Binary Brains improve?', hint: 'Optional. Workshops you want, how we run events, anything we can do better.' },
   ];
-  // Byte's reaction and speech bubble for each answer.
-  const SCALE_FX = {
-    overall:    [null, ['sad', 'OH NO'], ['sad', 'AW'], ['think', 'OK!'], ['cheer', 'NICE!'], ['celebrate', 'YAY!']],
-    understood: [null, ['sad', 'OH NO'], ['sad', 'AW'], ['think', 'HMM'], ['cheer', 'NICE!'], ['hype', 'BIG BRAIN']],
-  };
-  const YN_FX = {
-    hard:     { Yes: ['think', 'NOTED'], No: ['hype', 'BIG BRAIN'] },
-    goodJob:  { Yes: ['cheer', 'THANKS!'], No: ['sad', 'WE WILL DO BETTER'] },
-    bestClub: { Yes: ['love', 'LOVE YOU'], No: ['sad', 'OUCH'] },
-  };
+  const fxFor = (s, v) => (s.fx && s.fx[v]) || FX[v];
 
   const $ = id => document.getElementById(id);
   const byte = $('byte');
   const form = $('form');
   const steps = $('steps');
+
+  // ---------- sound: the leaderboard's arcade effects, with a remembered mute ----------
+  const SFX = window.SFX;
+  const sfx = name => { try { if (SFX && name && SFX[name]) SFX[name](); } catch {} };
+  const SPEAKER = '<path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/>';
+  const ICON = {
+    on: `<svg viewBox="0 0 24 24" aria-hidden="true">${SPEAKER}<path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg>`,
+    off: `<svg viewBox="0 0 24 24" aria-hidden="true">${SPEAKER}<path d="m16.5 14.5 5-5"/><path d="m16.5 9.5 5 5"/></svg>`,
+  };
+  const MUTE_KEY = 'bb-survey-muted';
+  let muted = false;
+  try { muted = localStorage.getItem(MUTE_KEY) === '1'; } catch {}
+  function setMuted(m) {
+    muted = m;
+    if (SFX) SFX.setMuted(m);
+    $('sound').innerHTML = m ? ICON.off : ICON.on;
+    $('sound').setAttribute('aria-pressed', String(m));
+    try { localStorage.setItem(MUTE_KEY, m ? '1' : ''); } catch {}
+  }
+  setMuted(muted);
+  $('sound').hidden = !SFX;
+  $('sound').addEventListener('click', () => { setMuted(!muted); sfx('click'); });
+
   // Byte queues reactions, so quick answers would pile up and play late. Keep at most one waiting:
   // the speech bubble answers right away, and only the newest reaction plays after the current one.
   let playing = false, wanted = null;
@@ -183,7 +205,7 @@ textarea:focus{outline:3px solid var(--mint);outline-offset:2px}
     if (!fx || !byte.react) return;
     if (!playing) return play(fx, true);
     wanted = fx;
-    byte.say(fx[1], 1800);
+    if (fx[1]) byte.say(fx[1], 1800);
   }
   function play([name, text], withSay) {
     playing = true;
@@ -194,29 +216,30 @@ textarea:focus{outline:3px solid var(--mint);outline-offset:2px}
   }
   const store = { get() { try { return localStorage.getItem(KEY); } catch { return null; } }, set(v) { try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch {} } };
 
-  const scale = (name, labels, cls = '') =>
-    `<div class="scale ${cls}" role="radiogroup">${labels.map((l, k) =>
-      `<label class="dot" style="--s:${cls ? 36 + k * 4 : 30}px"><input type="radio" name="${name}" id="${name}-${k + 1}" value="${k + 1}" aria-label="${l}"><span></span></label>`).join('')}</div>`;
+  // Circles grow left to right, so size also says "more".
+  const scale = (name, label, small = false) =>
+    `<div class="scale" role="radiogroup" aria-label="${label}">${LABELS.map((l, k) =>
+      `<label class="dot" style="--s:${(small ? 26 : 36) + k * 4}px"><input type="radio" name="${name}" id="${name}-${k + 1}" value="${k + 1}"><span class="box"><span class="c"></span></span><small>${l}</small></label>`).join('')}</div>`;
 
   steps.innerHTML = STEPS.map((s, n) => {
     const head = `<legend class="q" tabindex="-1">${s.q}</legend>`;
     let body = '';
     if (s.type === 'scale') {
-      body = scale(s.id, s.labels, 'big') + `<div class="ends"><span>${s.labels[0]}</span><span>${s.labels[4]}</span></div><span class="pick" id="pick-${s.id}"></span>`;
+      body = scale(s.id, s.q);
+      if (s.follow) body += `<div class="follow" id="follow" hidden><p>Which parts were hard? Pick any that apply, then tap Next.</p><div class="chips">${s.follow.map((o, k) =>
+        `<label class="chip"><input type="checkbox" name="hardParts" id="hardParts-${k}" value="${o}"><span>${o}</span></label>`).join('')}</div><button type="button" class="go" data-next>Next</button></div>`;
     } else if (s.type === 'grid') {
-      body = `<div class="ends key"><span>&lt; ${GET[0]}</span><span>${GET[4]} &gt;</span></div>`
-        + TOPICS.map(t => `<div class="row" role="group" aria-label="${t.name}"><p><b>${t.name}</b>${t.sub ? ` <small>· ${t.sub}</small>` : ''}</p>${scale(t.id, GET)}</div>`).join('')
-        + `<button type="button" class="go" id="topicsNext" disabled>Next</button>`;
-    } else if (s.type === 'yn') {
-      body = `<div class="yn">${['Yes', 'No'].map(v => `<label><input type="radio" name="${s.id}" id="${s.id}-${v}" value="${v}"><span>${v}</span></label>`).join('')}</div>`;
-      if (s.follow) body += `<div class="follow" id="follow" hidden><p>Which parts? Pick any that apply.</p><div class="chips">${s.follow.map((o, k) =>
-        `<label class="chip"><input type="checkbox" name="hardParts" id="hardParts-${k}" value="${o}"><span>${o}</span></label>`).join('')}</div><button type="button" class="go" id="followNext">Next</button></div>`;
+      body = TOPICS.map(t => `<div class="row" role="group" aria-label="${t.name}"><p>${t.name}</p>${scale(t.id, t.name, true)}</div>`).join('')
+        + `<button type="button" class="go" id="topicsNext" data-next disabled>Next</button>`;
     } else {
-      body = `<textarea id="comment" name="comment" rows="4" maxlength="1000" aria-label="${s.q}"></textarea><p class="hint">Optional. Anything goes: what you liked, what was confusing, what workshop you want next.</p>`
-        + `<button type="submit" class="go" id="send">Send my answers</button><p class="err" id="err" hidden>That didn't go through. Check your connection and tap Send again.</p>`;
+      body = `<textarea id="${s.id}" name="${s.id}" rows="4" maxlength="1000" aria-label="${s.q}"></textarea><p class="hint">${s.hint}</p>`
+        + (n === STEPS.length - 1
+          ? `<button type="submit" class="go" id="send">Send my answers</button><p class="err" id="err" hidden>That didn't go through. Check your connection and tap Send again.</p>`
+          : `<button type="button" class="go" data-next>Next</button>`);
     }
     return `<fieldset class="step" id="step-${n}" hidden>${head}${body}</fieldset>`;
   }).join('');
+  $('qn').textContent = STEPS.length;
 
   const answers = {};
   let at = -1, timer = 0;
@@ -238,52 +261,63 @@ textarea:focus{outline:3px solid var(--mint);outline-offset:2px}
     window.scrollTo({ top: 0 });
   }
   const next = (delay = 0) => { clearTimeout(timer); timer = setTimeout(() => show(at + 1), delay); };
+  const clearFollow = () => {
+    $('follow').hidden = true;
+    form.querySelectorAll('input[name=hardParts]').forEach(c => { c.checked = false; });
+    answers.hardParts = [];
+  };
+  // After a scale answer: open the hard-parts chips for a low "easy" score, otherwise move on.
+  const afterScale = (s, v) => {
+    if (s.follow && v <= 3) { clearTimeout(timer); $('follow').hidden = false; return; }
+    if (s.follow) clearFollow();
+    next(800);
+  };
 
-  $('start').addEventListener('click', () => { show(0); byte.react && byte.react('wave', { say: "LET'S GO" }); });
-  $('back').addEventListener('click', () => show(at - 1));
-  $('followNext').addEventListener('click', () => next());
-  $('topicsNext').addEventListener('click', () => next());
+  $('start').addEventListener('click', () => {
+    show(0);
+    byte.react && byte.react('wave', { say: "LET'S GO" });
+    if (SFX) SFX.isUnlocked() ? sfx('start') : SFX.onUnlock(() => sfx('start'));
+  });
+  $('back').addEventListener('click', () => { sfx('undo'); show(at - 1); });
+
+  form.addEventListener('click', e => {
+    const t = e.target;
+    if (t.closest('[data-next]')) { sfx('confirm'); next(); return; }
+    // Tapping the circle that is already picked (after going Back) fires no change event,
+    // so handle it here or the student would be stuck on that question.
+    const s = STEPS[at];
+    if (t.type === 'radio' && s && s.type === 'scale' && answers[t.name] === t.value) { sfx('click'); afterScale(s, Number(t.value)); }
+  });
 
   form.addEventListener('change', e => {
     const t = e.target, s = STEPS[at];
     if (t.type === 'checkbox') {
+      sfx('click');
       answers.hardParts = [...form.querySelectorAll('input[name=hardParts]:checked')].map(c => c.value);
       return;
     }
     if (t.type !== 'radio' || !s) return;
     answers[t.name] = t.value;
     if (s.type === 'scale') {
-      $('pick-' + s.id).textContent = s.labels[t.value - 1];
-      react(SCALE_FX[s.id][t.value]);
-      next(800);
+      const v = Number(t.value), fx = fxFor(s, v);
+      react(fx);
+      sfx(fx[2]);
+      afterScale(s, v);
     } else if (s.type === 'grid') {
       byte.lookAt && byte.lookAt(t.closest('.row'), 1200);
       const all = TOPICS.every(x => answers[x.id]);
-      if (all && $('topicsNext').disabled) react(['cheer', 'GOT IT']);
+      if (all && $('topicsNext').disabled) { react(['cheer', 'GOT IT']); sfx('confirm'); } else sfx('click');
       $('topicsNext').disabled = !all;
-    } else if (s.type === 'yn') {
-      react(YN_FX[s.id][t.value]);
-      if (s.follow && t.value === 'Yes') {
-        clearTimeout(timer);
-        $('follow').hidden = false;
-      } else {
-        if (s.follow) {
-          $('follow').hidden = true;
-          form.querySelectorAll('input[name=hardParts]').forEach(c => { c.checked = false; });
-          answers.hardParts = [];
-        }
-        next(800);
-      }
     }
   });
 
-  const comment = () => $('comment');
-  comment().addEventListener('focus', () => { byte.state = 'laptop'; });
-  comment().addEventListener('blur', () => { byte.state = 'idle'; });
+  form.addEventListener('focusin', e => { if (e.target.tagName === 'TEXTAREA') byte.state = 'laptop'; });
+  form.addEventListener('focusout', e => { if (e.target.tagName === 'TEXTAREA') byte.state = 'idle'; });
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    answers.comment = comment().value.trim();
+    answers.comment = $('comment').value.trim();
+    answers.suggestion = $('suggestion').value.trim();
     const send = $('send');
     send.disabled = true;
     send.textContent = 'Sending...';
@@ -299,6 +333,7 @@ textarea:focus{outline:3px solid var(--mint);outline-offset:2px}
       finish(false);
     } catch {
       $('err').hidden = false;
+      sfx('reset');
       byte.react && byte.react('dizzy');
     } finally {
       send.disabled = false;
@@ -313,6 +348,7 @@ textarea:focus{outline:3px solid var(--mint);outline-offset:2px}
       : LIVE ? 'Your answers are in.' : 'This was a preview, so nothing was saved.';
     $('again').hidden = !already;
     show('done');
+    if (!already) sfx('goal');
     react(['celebrate', 'THANK YOU!']);
     if (!wanted) wanted = ['dance', ''];
   }
@@ -323,7 +359,6 @@ textarea:focus{outline:3px solid var(--mint);outline-offset:2px}
     for (const k in answers) delete answers[k];
     $('topicsNext').disabled = true;
     $('follow').hidden = true;
-    STEPS.forEach(s => { const p = $('pick-' + s.id); if (p) p.textContent = ''; });
     show(-1);
   });
 
