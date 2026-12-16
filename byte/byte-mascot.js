@@ -12,7 +12,7 @@
  *   byte.lookAt(element);                 // glance at something on the page
  *   byte.attract = true;                  // autopilot for when the screen is idle
  *
- * Reactions: celebrate cheer shock sad dizzy love wave dance hype spin glitch think yawn wake
+ * Reactions: celebrate cheer shock sad grumpy dizzy love wave dance hype spin glitch think yawn wake
  * The ART block (art + animation pivots) is generated from byte-design.json by build.mjs.
  * Change Byte's proportions and colours in designer.html, which saves and rebuilds it.
  */
@@ -31,6 +31,7 @@
     cheer:     { ms: 1500, eyes: 'happy',  mouth: 'grin', blush: true },
     shock:     { ms: 1400, eyes: 'wide',   mouth: 'o' },
     sad:       { ms: 2800, eyes: 'sad',    mouth: 'frown', look: [0, .5] },
+    grumpy:    { ms: 2800, eyes: 'angry',  mouth: 'frown', look: [-.7, .15] },
     dizzy:     { ms: 2600, eyes: 'spiral', mouth: 'wavy' },
     love:      { ms: 2600, eyes: 'heart',  mouth: 'smile', blush: true },
     wave:      { ms: 2200, eyes: 'happy',  mouth: 'grin' },
@@ -141,6 +142,14 @@ svg{width:100%;height:100%;display:block;overflow:visible}
 .b[data-react=sad] .p-hornR{animation:droopR 2.8s ease-in-out both}
 .b[data-react=sad] :is(.fx-tears,.fx-cloud){display:inline}
 
+/* grumpy: side-eye, head shake, puffed up, impatient foot tap, its own little rain cloud */
+.b[data-react=grumpy] .tilt{animation:grumpTilt 2.8s ease-in-out both}
+.b[data-react=grumpy] .squash{animation:pump .35s ease-in-out 4 alternate}
+.b[data-react=grumpy] .p-legR{animation:tap .32s ease-in-out .5s 6}
+.b[data-react=grumpy] .p-hornL{animation:twitchL 1.4s ease-in-out 2}
+.b[data-react=grumpy] .p-hornR{animation:twitchR 1.4s ease-in-out .7s 2}
+.b[data-react=grumpy] .fx-cloud{display:inline}
+
 .b[data-react=dizzy] .tilt{animation:wobble 2.6s ease-in-out both}
 .b[data-react=dizzy] .rig{animation:wobbleX 2.6s ease-in-out both}
 .b[data-react=dizzy] .spin{animation:spin .8s linear infinite}
@@ -244,6 +253,7 @@ svg{width:100%;height:100%;display:block;overflow:visible}
 @keyframes glow{0%,100%{opacity:1}33%{opacity:.72}66%{opacity:.9}}
 @keyframes snore{0%,100%{transform:scale(1.015,.975)}50%{transform:scale(.99,1.02)}}
 @keyframes fadeIn{from{opacity:0}}
+@keyframes grumpTilt{0%{transform:rotate(0)}12%{transform:rotate(-6deg)}24%{transform:rotate(5deg)}36%{transform:rotate(-5deg)}48%{transform:rotate(4deg)}60%,100%{transform:rotate(-3deg)}}
 
 @keyframes jump2{
   0%,8%{transform:translateY(0);animation-timing-function:cubic-bezier(.2,.8,.4,1)}
