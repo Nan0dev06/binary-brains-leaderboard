@@ -138,13 +138,10 @@ textarea:focus{outline:3px solid var(--mint);outline-offset:2px}
 <script src="byte/byte-mascot.js"></script>
 <script>
 {
-  // Where answers go: a Google Form's "formResponse" address and each question's entry id.
-  // While url is empty the page runs as a preview and saves nothing.
-  const FORM = {
-    url: '',
-    ids: { overall: '', understood: '', sorting: '', complexity: '', bugs: '', divide: '', hard: '', hardParts: '', goodJob: '', bestClub: '', comment: '' },
-  };
-  const LIVE = Boolean(FORM.url);
+  // Where answers go: the Google Apps Script web app (apps-script/Code.gs) that adds a row
+  // to the results sheet. While it is empty the page runs as a preview and saves nothing.
+  const ENDPOINT = '';
+  const LIVE = Boolean(ENDPOINT);
   const KEY = 'bb-survey-think-like-a-computer';
 
   const LIKE = ['Not at all', 'A little', 'It was okay', 'Liked it', 'Loved it'];
@@ -293,12 +290,10 @@ textarea:focus{outline:3px solid var(--mint);outline-offset:2px}
     $('err').hidden = true;
     try {
       if (LIVE) {
-        const body = new URLSearchParams();
-        for (const [key, id] of Object.entries(FORM.ids)) {
-          const v = answers[key];
-          if (id && v != null && v !== '') [].concat(v).forEach(x => body.append(id, x));
-        }
-        await fetch(FORM.url, { method: 'POST', mode: 'no-cors', body });
+        // A plain-text body keeps this a simple request, which Apps Script accepts without a preflight.
+        const res = await fetch(ENDPOINT, { method: 'POST', body: JSON.stringify({ hardParts: [], ...answers }) });
+        const out = await res.json();
+        if (!out.ok) throw new Error(out.error || 'not saved');
       }
       store.set('sent');
       finish(false);
